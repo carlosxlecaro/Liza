@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liza Fitness Gran Vía | Gimnasio en Salamanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --red:       #CC2027;
+      --red-dark:  #A01820;
+      --red-light: #FDECEA;
+      --black:     #111111;
+      --dark:      #1E1E1E;
+      --white:     #FFFFFF;
+      --off-white: #F7F7F7;
+      --text:      #1A1A1A;
+      --muted:     #6B6B6B;
+      --border:    #E5E5E5;
+      --radius:    6px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .red { color: var(--red); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .tag::before {
+      content: '';
+      width: 28px; height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      line-height: .92;
+      letter-spacing: .03em;
+      color: var(--black);
+    }
+    .section-title .accent { color: var(--red); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+    .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(204,32,39,.3); }
+
+    .btn-outline-red {
+      background: transparent;
+      color: var(--red);
+      border-color: var(--red);
+    }
+    .btn-outline-red:hover { background: var(--red); color: var(--white); transform: translateY(-2px); }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--red);
+      border-color: var(--white);
+    }
+    .btn-white:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── BACK TO TOP ────────────────────────────────────── */
+    #back-to-top {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 48px; height: 48px;
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(204,32,39,.4);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .3s, transform .3s;
+    }
+    #back-to-top.visible { opacity: 1; transform: none; }
+    #back-to-top:hover { background: var(--red-dark); }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(0,0,0,.06);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: .08em;
+      color: var(--black);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-logo .logo-dot { color: var(--red); }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform .2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { padding: 10px 20px; font-size: .78rem; }
+
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 68px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 56px 80px 8vw;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+      animation: fadeUp .55s ease .1s both;
+    }
+    .hero-eyebrow::before { content: ''; width: 36px; height: 2px; background: var(--red); }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.8rem, 8vw, 7.5rem);
+      line-height: .88;
+      letter-spacing: .02em;
+      color: var(--black);
+      margin-bottom: 26px;
+      animation: fadeUp .55s ease .25s both;
+    }
+    .hero-title .red-line { color: var(--red); display: block; }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 36px;
+      animation: fadeUp .55s ease .4s both;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 52px;
+      animation: fadeUp .55s ease .52s both;
+    }
+    .hero-stats {
+      display: flex; gap: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp .55s ease .65s both;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .stars { color: var(--red); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(.55);
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      left: -1px; top: 0; bottom: 0;
+      width: 110px;
+      background: var(--white);
+      clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      left: 50px; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--red) 25%, var(--red) 75%, transparent);
+      z-index: 3;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 36px; right: 36px;
+      z-index: 5;
+      background: var(--white);
+      padding: 16px 20px;
+      text-align: center;
+      min-width: 110px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 28px rgba(0,0,0,.25);
+      animation: fadeUp .6s ease .8s both;
+    }
+    .hero-badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .hero-badge-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .64rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 56px 28px; }
+    }
+
+    /* ─── SECTION BASE ───────────────────────────────────── */
+    section { padding: 96px 0; }
+    .section-alt { background: var(--off-white); }
+
+    /* ─── DIVIDER ─────────────────────────────────────────── */
+    .red-stripe {
+      background: var(--red);
+      color: var(--white);
+      padding: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .stripe-inner {
+      display: flex;
+      gap: 40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .14em;
+      animation: marquee 20s linear infinite;
+    }
+    .stripe-inner span { opacity: .7; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.12);
+    }
+    .about-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.85);
+      transition: transform .55s ease;
+    }
+    .about-img:hover img { transform: scale(1.04); }
+    .about-img-badge {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: var(--red);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .06em;
+      box-shadow: 0 4px 16px rgba(204,32,39,.4);
+    }
+    .about-content .section-title { margin-bottom: 24px; }
+    .about-content p {
+      font-size: .98rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .about-pills {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 28px;
+    }
+    .pill {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--red);
+      background: var(--red-light);
+      border: 1px solid rgba(204,32,39,.2);
+      padding: 7px 14px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    /* ─── CLASSES ─────────────────────────────────────────── */
+    .classes-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .class-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .class-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.5) saturate(.8);
+      transition: transform .5s ease, filter .45s ease;
+    }
+    .class-card:hover img { transform: scale(1.07); filter: brightness(.35) saturate(1.1); }
+    .class-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 55%);
+    }
+    .class-card-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 20px;
+    }
+    .class-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .class-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: .06em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+      transition: color .3s;
+    }
+    .class-card:hover .class-name { color: #ff8888; }
+    .class-desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.5;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .class-card:hover .class-desc { max-height: 72px; }
+
+    /* red top border on hover */
+    .class-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform .3s;
+      z-index: 5;
+    }
+    .class-card:hover::before { transform: scaleX(1); }
+
+    @media (max-width: 1000px) { .classes-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px)  { .classes-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+    /* ─── HORARIOS ─────────────────────────────────────────── */
+    .schedule-section { background: var(--off-white); }
+    .schedule-intro {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .schedule-intro .section-title { margin-bottom: 14px; }
+    .schedule-intro p { color: var(--muted); font-size: .98rem; max-width: 540px; margin: 0 auto; }
+
+    .schedule-blocks {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Gym hours block */
+    .gym-hours-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    }
+    .gym-hours-header {
+      background: var(--red);
+      color: var(--white);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gym-hours-header h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: .06em;
+    }
+    .gym-hours-header .header-icon { font-size: 1.4rem; }
+    .gym-hours-body { padding: 0 24px 24px; }
+    .gym-hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+    }
+    .gym-hours-row:last-child { border-bottom: none; }
+    .gym-hours-row .day { color: var(--text); font-weight: 500; letter-spacing: .04em; }
+    .gym-hours-row .time { color: var(--red); font-weight: 700; }
+    .gym-hours-row.closed-row .day,
+    .gym-hours-row.closed-row .time { color: var(--muted); }
+    .gym-note {
+      margin-top: 16px;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      background: var(--off-white);
+      padding: 10px 12px;
+      border-radius: 4px;
+      border-left: 3px solid var(--red);
+    }
+
+    /* Class schedule block */
+    .class-schedule-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    }
+    .class-schedule-header {
+      background: var(--black);
+      color: var(--white);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .class-schedule-header h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: .06em;
+    }
+    .class-schedule-header .header-icon { font-size: 1.4rem; }
+
+    .class-table-wrap { overflow-x: auto; }
+    .class-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .84rem;
+    }
+    .class-table th {
+      background: var(--off-white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: .1em;
+      color: var(--black);
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 2px solid var(--red);
+      white-space: nowrap;
+    }
+    .class-table td {
+      padding: 0;
+      vertical-align: top;
+      border: 1px solid #f0f0f0;
+      min-width: 130px;
+    }
+    .class-slot {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .class-slot:last-child { border-bottom: none; }
+    .slot-time {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--red);
+      margin-bottom: 2px;
+    }
+    .slot-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .02em;
+    }
+    .empty-cell { padding: 10px 12px; color: var(--border); font-size: .75rem; text-align: center; }
+
+    /* Color coding per class */
+    .c-spinning   { border-left: 3px solid #E63946; }
+    .c-pilates    { border-left: 3px solid #457B9D; }
+    .c-zumba      { border-left: 3px solid #E9C46A; }
+    .c-pump       { border-left: 3px solid #2A9D8F; }
+    .c-tonif      { border-left: 3px solid #F4A261; }
+    .c-bachata    { border-left: 3px solid #9B5DE5; }
+    .c-abdomen    { border-left: 3px solid #CC2027; }
+
+    /* Legend */
+    .schedule-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--off-white);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+    @media (max-width: 860px) {
+      .schedule-blocks { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FEATURES ─────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 28px;
+      transition: box-shadow .25s, border-color .25s, transform .25s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,.1);
+      border-color: rgba(204,32,39,.25);
+      transform: translateY(-3px);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+      width: 52px; height: 52px;
+      background: var(--red-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+    .feature-desc { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+    .feature-card.big-card {
+      grid-column: span 3;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .feature-card.big-card .feature-name { color: var(--white); }
+    .feature-card.big-card .feature-desc { color: rgba(255,255,255,.75); }
+    .big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.5rem;
+      color: var(--white);
+      line-height: 1;
+      flex-shrink: 0;
+      opacity: .9;
+    }
+
+    @media (max-width: 800px) {
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .feature-card.big-card { grid-column: span 2; flex-direction: column; gap: 16px; }
+    }
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-card.big-card { grid-column: span 1; }
+    }
+
+    /* ─── GALLERY ──────────────────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 6px;
+      margin-top: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .gal-item { overflow: hidden; position: relative; cursor: pointer; }
+    .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gal-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.75);
+      transition: transform .5s ease, filter .4s;
+    }
+    .gal-item:hover img { transform: scale(1.05); filter: brightness(.6); }
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      background: rgba(204,32,39,.4);
+      transition: opacity .3s;
+      font-size: 2rem;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    @media (max-width: 700px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    }
+
+    /* ─── TEAM ─────────────────────────────────────────────── */
+    .team-section { background: var(--black); }
+    .team-section .section-title { color: var(--white); }
+    .team-section .tag { color: rgba(255,255,255,.55); }
+    .team-section .tag::before { background: rgba(255,255,255,.35); }
+    .team-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .team-intro p { color: rgba(255,255,255,.55); font-size: .95rem; max-width: 380px; line-height: 1.7; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .team-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .team-card:hover { border-color: var(--red); transform: translateY(-4px); }
+    .team-photo {
+      aspect-ratio: 1;
+      background: rgba(255,255,255,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-photo svg { width: 80px; height: 80px; opacity: .25; }
+    .team-photo-label {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    .team-info { padding: 24px 24px 28px; }
+    .team-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: .06em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .team-desc { font-size: .85rem; color: rgba(255,255,255,.45); line-height: 1.6; }
+
+    @media (max-width: 700px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── REVIEWS ──────────────────────────────────────────── */
+    .reviews-intro {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .reviews-big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .reviews-meta .stars { font-size: 1.4rem; }
+    .reviews-meta p { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      transition: box-shadow .25s, border-color .25s;
+    }
+    .review-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.09); border-color: rgba(204,32,39,.2); }
+    .review-stars { font-size: 1rem; margin-bottom: 12px; }
+    .review-text { font-size: .9rem; line-height: 1.7; color: var(--muted); margin-bottom: 20px; }
+    .review-author {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .review-author::before { content: ''; width: 20px; height: 2px; background: var(--red); }
+
+    @media (max-width: 800px) {
+      .reviews-intro { grid-template-columns: 1fr; gap: 20px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── CTA BANNER ──────────────────────────────────────── */
+    .cta-banner {
+      background: var(--red);
+      padding: 72px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: 'LIZA FITNESS';
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11rem;
+      color: rgba(255,255,255,.07);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .cta-inner .section-title { color: var(--white); }
+    .cta-inner p { color: rgba(255,255,255,.75); margin-top: 8px; }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    .contact-section { background: var(--off-white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 60px;
+      margin-top: 52px;
+    }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    }
+    .contact-card-header {
+      background: var(--red);
+      color: var(--white);
+      padding: 20px 28px;
+    }
+    .contact-card-header h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .08em;
+    }
+    .contact-card-header p { font-size: .82rem; color: rgba(255,255,255,.75); margin-top: 3px; }
+    .contact-list { padding: 8px 0; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item:hover { background: var(--off-white); }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: var(--red-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .contact-item-value {
+      font-size: .96rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color .2s;
+      word-break: break-all;
+    }
+    .contact-item-value:hover { color: var(--red); }
+
+    /* Redes sociales grid */
+    .social-section { padding: 24px 28px; border-top: 1px solid var(--border); }
+    .social-section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .social-grid { display: flex; flex-direction: column; gap: 10px; }
+    .social-link-full {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .social-link-full:hover { border-color: var(--red); background: var(--red-light); }
+    .social-icon-badge {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .ig-badge { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .fb-badge { background: #1877F2; }
+    .wa-badge { background: #25D366; }
+    .social-link-info .sn { font-weight: 600; font-size: .9rem; color: var(--text); }
+    .social-link-info .sh { font-size: .78rem; color: var(--muted); margin-top: 1px; }
+
+    .map-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.08);
+      height: 100%;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-wrap iframe {
+      flex: 1;
+      min-height: 320px;
+      width: 100%;
+      border: 0;
+      filter: saturate(.85);
+    }
+    .map-footer {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .map-footer a { color: var(--red); text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      padding: 48px 0 36px;
+      border-top: 3px solid var(--red);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .footer-brand .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: .08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .footer-brand .footer-logo span { color: var(--red); }
+    .footer-brand p {
+      color: rgba(255,255,255,.4);
+      font-size: .82rem;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+    .footer-nav h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-bottom {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .78rem;
+      color: rgba(255,255,255,.25);
+    }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: .95rem;
+      transition: border-color .2s, background .2s;
+    }
+    .footer-social-btn:hover { border-color: var(--red); background: rgba(204,32,39,.15); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ BACK TO TOP ══════════════════════════════════════════ -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">↑</button>
+
+<!-- ═══ NAV ══════════════════════════════════════════════════ -->
+<nav>
+  <a href="#inicio" class="nav-logo">LIZA<span class="logo-dot">.</span>FITNESS</a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Sobre nosotros</a></li>
+    <li><a href="#clases">Clases</a></li>
+    <li><a href="#horarios">Horarios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="btn btn-red nav-cta">Únete ahora</a>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════ -->
+<section id="inicio" class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Centro deportivo · Gran Vía · Salamanca</p>
+    <h1 class="hero-title">
+      TU MEJOR<br/>
+      <span class="red-line">VERSIÓN</span>
+      TE ESPERA
+    </h1>
+    <p class="hero-sub">
+      Más de 600 m² en pleno centro de Salamanca. Tecnología Technogym, más de 40 horas semanales de clases dirigidas y un equipo que te acompañará en cada paso.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn btn-red">Empezar ahora →</a>
+      <a href="#clases" class="btn btn-outline-red">Ver clases</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">600<span style="font-size:1.2rem">m²</span></div>
+        <div class="stat-label">Instalaciones</div>
+      </div>
+      <div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Clases / semana</div>
+      </div>
+      <div>
+        <div class="stat-num">4.7</div>
+        <div class="stat-label"><span class="stars">★★★★★</span><br/>86 reseñas</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80" alt="Gimnasio Liza Fitness" />
+    <div class="hero-badge">
+      <div class="hero-badge-num"><span class="stars">★</span> 4.7</div>
+      <div class="hero-badge-text">Google Reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══════════════════════════════════════════════ -->
+<div class="red-stripe">
+  <div class="stripe-inner">
+    <span>SPINNING</span>·<span>YOGA</span>·<span>PILATES</span>·<span>BODY PUMP</span>·<span>ZUMBA</span>·<span>ABDOMINALES</span>·<span>TONIFICACIÓN</span>·<span>BACHATA</span>·
+    <span>SPINNING</span>·<span>YOGA</span>·<span>PILATES</span>·<span>BODY PUMP</span>·<span>ZUMBA</span>·<span>ABDOMINALES</span>·<span>TONIFICACIÓN</span>·<span>BACHATA</span>·
+    <span>SPINNING</span>·<span>YOGA</span>·<span>PILATES</span>·<span>BODY PUMP</span>·<span>ZUMBA</span>·<span>ABDOMINALES</span>·<span>TONIFICACIÓN</span>·<span>BACHATA</span>·
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═════════════════════════════════════════════════ -->
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Interior Liza Fitness" />
+        <div class="about-img-badge">+15 años<br/><span style="font-size:.9rem;font-family:'Barlow Condensed';letter-spacing:.06em;">de experiencia</span></div>
+      </div>
+      <div class="about-content reveal">
+        <span class="tag">Sobre nosotros</span>
+        <h2 class="section-title">UN GIMNASIO<br/><span class="accent">DE VERDAD</span></h2>
+        <p>Liza Fitness Gran Vía es mucho más que un gimnasio: es un espacio donde el esfuerzo se convierte en resultados. Ubicados en pleno centro de Salamanca, ofrecemos un entorno acogedor, familiar y equipado con la mejor tecnología del mercado.</p>
+        <p>Contamos con máquinas de última generación de la marca <strong>Technogym</strong>, monitores expertos y una amplia variedad de clases para todos los niveles y objetivos.</p>
+        <div class="about-pills">
+          <div class="pill">Technogym</div>
+          <div class="pill">Acceso adaptado</div>
+          <div class="pill">Zona cardio</div>
+          <div class="pill">Sala de pesas</div>
+          <div class="pill">Clases colectivas</div>
+          <div class="pill">Monitores titulados</div>
+          <div class="pill">Ambiente familiar</div>
+          <div class="pill">Centro Salamanca</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLASSES ════════════════════════════════════════════════ -->
+<section id="clases" class="section-alt">
+  <div class="container">
+    <div class="classes-header reveal">
+      <div>
+        <span class="tag">Actividades dirigidas</span>
+        <h2 class="section-title">NUESTRAS <span class="accent">CLASES</span></h2>
+      </div>
+      <p style="max-width:300px;color:var(--muted);font-size:.92rem;line-height:1.7;">
+        Más de 40 horas semanales para todos los niveles. Pasa el cursor para conocer cada actividad.
+      </p>
+    </div>
+    <div class="classes-grid">
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Spinning" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">🚴</div>
+          <div class="class-name">SPINNING</div>
+          <div class="class-desc">Cardio intenso en bicicleta estática. Quema calorías y mejora tu resistencia cardiovascular.</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Pilates" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">🤸</div>
+          <div class="class-name">PILATES</div>
+          <div class="class-desc">Para todos los niveles: principiantes, avanzados, embarazadas y personas mayores.</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=600&q=80" alt="Zumba" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">💃</div>
+          <div class="class-name">ZUMBA</div>
+          <div class="class-desc">Baile, ritmo y diversión. Quema calorías con música latina y urbana. ¡La más divertida!</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80" alt="Body Pump" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">🏋️</div>
+          <div class="class-name">BODY PUMP</div>
+          <div class="class-desc">Entrenamiento de fuerza con barras y pesas. Define tu musculatura y aumenta la resistencia.</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Tonificación" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">💪</div>
+          <div class="class-name">TONIFICACIÓN</div>
+          <div class="class-desc">Trabaja y define tu cuerpo de forma global con ejercicios funcionales y de resistencia.</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=600&q=80" alt="Abdominales" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">🔥</div>
+          <div class="class-name">ABDOMINALES</div>
+          <div class="class-desc">Trabajo específico del core. Fortalece y moldea tu zona abdominal de forma efectiva.</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80" alt="Bachata" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">🎵</div>
+          <div class="class-name">BACHATA</div>
+          <div class="class-desc">Clases de inicio y avanzado. Aprende a bailar bachata en un ambiente ameno y divertido.</div>
+        </div>
+      </div>
+
+      <div class="class-card reveal">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Yoga" />
+        <div class="class-card-overlay"></div>
+        <div class="class-card-content">
+          <div class="class-icon">🧘</div>
+          <div class="class-name">YOGA</div>
+          <div class="class-desc">Equilibrio entre cuerpo y mente. Mejora tu flexibilidad y reduce el estrés.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HORARIOS ══════════════════════════════════════════════ -->
+<section id="horarios" class="schedule-section">
+  <div class="container">
+    <div class="schedule-intro reveal">
+      <span class="tag">Horarios</span>
+      <h2 class="section-title">HORARIOS <span class="accent">2025–26</span></h2>
+      <p>Consulta los horarios del gimnasio y de las clases dirigidas. Para novedades, síguenos en redes sociales.</p>
+    </div>
+    <div class="schedule-blocks">
+
+      <!-- Bloque 1: Horario del gimnasio -->
+      <div class="gym-hours-card reveal">
+        <div class="gym-hours-header">
+          <span class="header-icon">🏋️</span>
+          <h3>HORARIO DEL GIMNASIO</h3>
+        </div>
+        <div class="gym-hours-body">
+          <div style="padding:16px 0 8px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Maquinaria · Cardio · Pesas</div>
+          </div>
+          <div class="gym-hours-row">
+            <span class="day">Lunes</span>
+            <span class="time">7:30 – 22:30</span>
+          </div>
+          <div class="gym-hours-row">
+            <span class="day">Martes</span>
+            <span class="time">7:30 – 22:30</span>
+          </div>
+          <div class="gym-hours-row">
+            <span class="day">Miércoles</span>
+            <span class="time">7:30 – 22:30</span>
+          </div>
+          <div class="gym-hours-row">
+            <span class="day">Jueves</span>
+            <span class="time">7:30 – 22:30</span>
+          </div>
+          <div class="gym-hours-row">
+            <span class="day">Viernes</span>
+            <span class="time">7:30 – 22:30</span>
+          </div>
+          <div class="gym-hours-row">
+            <span class="day">Sábado</span>
+            <span class="time">10:00 – 20:00</span>
+          </div>
+          <div class="gym-hours-row closed-row">
+            <span class="day">Domingo</span>
+            <span class="time">Cerrado</span>
+          </div>
+          <div class="gym-note">
+            ⚠️ Los horarios pueden variar en festivos y periodos especiales. Consulta en recepción.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque 2: Clases dirigidas -->
+      <div class="class-schedule-card reveal">
+        <div class="class-schedule-header">
+          <span class="header-icon">🗓️</span>
+          <h3>CLASES DIRIGIDAS — TEMPORADA 25/26</h3>
+        </div>
+        <div class="class-table-wrap">
+          <table class="class-table">
+            <thead>
+              <tr>
+                <th>LUNES</th>
+                <th>MARTES</th>
+                <th>MIÉRCOLES</th>
+                <th>JUEVES</th>
+                <th>VIERNES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">9:15 – 10:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">9:15 – 10:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                  <div class="class-slot c-pilates">
+                    <div class="slot-time">10:00 – 11:00</div>
+                    <div class="slot-name">Pilates</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">9:15 – 10:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-pilates">
+                    <div class="slot-time">9:15 – 10:00</div>
+                    <div class="slot-name">Pilates</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">9:15 – 10:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="class-slot c-pilates">
+                    <div class="slot-time">17:00 – 18:00</div>
+                    <div class="slot-name">Pilates</div>
+                  </div>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">18:00 – 19:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                  <div class="class-slot c-spinning">
+                    <div class="slot-time">19:00 – 20:00</div>
+                    <div class="slot-name">Spinning</div>
+                  </div>
+                  <div class="class-slot c-bachata">
+                    <div class="slot-time">20:00 – 21:00</div>
+                    <div class="slot-name">Bachata (inicio)</div>
+                  </div>
+                  <div class="class-slot c-bachata">
+                    <div class="slot-time">21:00 – 22:00</div>
+                    <div class="slot-name">Bachata (avanzado)</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-zumba">
+                    <div class="slot-time">17:00 – 18:00</div>
+                    <div class="slot-name">Zumba</div>
+                  </div>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">18:00 – 19:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                  <div class="class-slot c-abdomen">
+                    <div class="slot-time">19:00 – 19:30</div>
+                    <div class="slot-name">Abdominales</div>
+                  </div>
+                  <div class="class-slot c-spinning">
+                    <div class="slot-time">19:30 – 20:30</div>
+                    <div class="slot-name">Spinning</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-pilates">
+                    <div class="slot-time">17:00 – 18:00</div>
+                    <div class="slot-name">Pilates</div>
+                  </div>
+                  <div class="class-slot c-zumba">
+                    <div class="slot-time">18:00 – 19:00</div>
+                    <div class="slot-name">Zumba</div>
+                  </div>
+                  <div class="class-slot c-pump">
+                    <div class="slot-time">19:00 – 20:00</div>
+                    <div class="slot-name">Body Pump</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-pilates">
+                    <div class="slot-time">17:00 – 18:00</div>
+                    <div class="slot-name">Pilates</div>
+                  </div>
+                  <div class="class-slot c-tonif">
+                    <div class="slot-time">18:00 – 19:00</div>
+                    <div class="slot-name">Tonificación</div>
+                  </div>
+                  <div class="class-slot c-abdomen">
+                    <div class="slot-time">19:00 – 19:30</div>
+                    <div class="slot-name">Abdominales</div>
+                  </div>
+                  <div class="class-slot c-spinning">
+                    <div class="slot-time">19:30 – 20:30</div>
+                    <div class="slot-name">Spinning</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="class-slot c-zumba">
+                    <div class="slot-time">17:00 – 18:00</div>
+                    <div class="slot-name">Zumba</div>
+                  </div>
+                  <div class="class-slot c-spinning">
+                    <div class="slot-time">18:00 – 19:00</div>
+                    <div class="slot-name">Spinning</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="schedule-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#E63946"></div>Spinning</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#457B9D"></div>Pilates</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#E9C46A"></div>Zumba</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#2A9D8F"></div>Body Pump</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#F4A261"></div>Tonificación</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#9B5DE5"></div>Bachata</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#CC2027"></div>Abdominales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INSTALACIONES ════════════════════════════════════════ -->
+<section id="instalaciones">
+  <div class="container">
+    <span class="tag reveal">Instalaciones</span>
+    <h2 class="section-title reveal">EQUIPAMIENTO <span class="accent">DE ÉLITE</span></h2>
+    <div class="features-grid reveal">
+      <div class="feature-card big-card">
+        <div class="big-num">600m²</div>
+        <div>
+          <div class="feature-name" style="font-size:1.2rem;">Espacio total en el centro de Salamanca</div>
+          <div class="feature-desc">Amplias instalaciones distribuidas para máxima comodidad y funcionalidad.</div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏃</div>
+        <div class="feature-name">Zona Cardio</div>
+        <div class="feature-desc">Cintas, elípticas, bicicletas y steppers Technogym de última generación.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏋️</div>
+        <div class="feature-name">Sala de Pesas</div>
+        <div class="feature-desc">Mancuernas, barras, bancos y máquinas guiadas para entrenamiento de fuerza completo.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-name">Sala Colectiva</div>
+        <div class="feature-desc">Amplia sala equipada para spinning, yoga, pilates, zumba, bachata y más.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">♿</div>
+        <div class="feature-name">Acceso Adaptado</div>
+        <div class="feature-desc">Acceso sin barreras para personas con movilidad reducida. Un espacio para todos.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <div class="feature-name">Ubicación Central</div>
+        <div class="feature-desc">En el corazón de Salamanca, fácilmente accesible en transporte público o a pie.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ════════════════════════════════════════════════ -->
+<section class="section-alt">
+  <div class="container">
+    <span class="tag reveal">Galería</span>
+    <h2 class="section-title reveal">VIVE LA <span class="accent">EXPERIENCIA</span></h2>
+    <div class="gallery-grid reveal">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=900&q=80" alt="Liza Fitness" />
+        <div class="gal-overlay">📸</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1648737963503-1a26da876aca?w=600&q=80" alt="Clases" />
+        <div class="gal-overlay">📸</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600&q=80" alt="Cardio" />
+        <div class="gal-overlay">📸</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1591258370814-01609b341790?w=600&q=80" alt="Yoga" />
+        <div class="gal-overlay">📸</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1578762560042-46ad127c95ea?w=600&q=80" alt="Pesas" />
+        <div class="gal-overlay">📸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EQUIPO ════════════════════════════════════════════════ -->
+<section id="equipo" class="team-section">
+  <div class="container">
+    <div class="team-intro">
+      <div>
+        <span class="tag">Nuestro equipo</span>
+        <h2 class="section-title">CONOCE AL <span class="accent">EQUIPO</span></h2>
+      </div>
+      <p>Profesionales apasionados del deporte y la salud. Estamos aquí para acompañarte y guiarte en cada sesión.</p>
+    </div>
+    <div class="team-grid">
+
+      <div class="team-card reveal">
+        <div class="team-photo" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d1b1b 100%);">
+          <!-- PLACEHOLDER: Reemplazar con foto real de Iñaki -->
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="32" r="16" fill="white"/>
+            <path d="M8 72c0-17.673 14.327-32 32-32s32 14.327 32 32" fill="white"/>
+          </svg>
+          <div class="team-photo-label">📸 Foto próximamente</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">IÑAKI</div>
+          <div class="team-role">Monitor · [Especialidad]</div>
+          <div class="team-desc">[Breve descripción de Iñaki: especialidad, años de experiencia, clases que imparte. Se añadirá tras el meeting.]</div>
+        </div>
+      </div>
+
+      <div class="team-card reveal">
+        <div class="team-photo" style="background: linear-gradient(135deg, #1a2a1a 0%, #1b2d1b 100%);">
+          <!-- PLACEHOLDER: Reemplazar con foto real de Dani -->
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="32" r="16" fill="white"/>
+            <path d="M8 72c0-17.673 14.327-32 32-32s32 14.327 32 32" fill="white"/>
+          </svg>
+          <div class="team-photo-label">📸 Foto próximamente</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">DANI</div>
+          <div class="team-role">Monitor · [Especialidad]</div>
+          <div class="team-desc">[Breve descripción de Dani: especialidad, años de experiencia, clases que imparte. Se añadirá tras el meeting.]</div>
+        </div>
+      </div>
+
+      <div class="team-card reveal">
+        <div class="team-photo" style="background: linear-gradient(135deg, #1a1a3a 0%, #1b1b2d 100%);">
+          <!-- PLACEHOLDER: Reemplazar con foto real de Javi -->
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="32" r="16" fill="white"/>
+            <path d="M8 72c0-17.673 14.327-32 32-32s32 14.327 32 32" fill="white"/>
+          </svg>
+          <div class="team-photo-label">📸 Foto próximamente</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">JAVI</div>
+          <div class="team-role">Monitor · [Especialidad]</div>
+          <div class="team-desc">[Breve descripción de Javi: especialidad, años de experiencia, clases que imparte. Se añadirá tras el meeting.]</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ════════════════════════════════════════════════ -->
+<section id="opiniones">
+  <div class="container">
+    <span class="tag reveal">Opiniones</span>
+    <h2 class="section-title reveal">LO QUE DICEN <span class="accent">NUESTROS SOCIOS</span></h2>
+    <div class="reviews-intro reveal">
+      <div class="reviews-big-num">4.7</div>
+      <div class="reviews-meta">
+        <div class="stars" style="font-size:1.6rem;">★★★★★</div>
+        <p>Basado en 86 reseñas de Google Maps</p>
+        <a href="https://www.google.com/maps/place/Gimnasio+Liza+Fitness+Gran+V%C3%ADa" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--red);font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;">
+          🔍 Ver todas las reseñas en Google →
+        </a>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Un gimnasio fantástico, con muy buen ambiente y trato excelente. Las instalaciones están siempre limpias y las clases son muy completas. ¡Totalmente recomendable!"</p>
+        <div class="review-author">María G. — Google</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Las clases de pilates son buenísimas, la monitora es muy profesional. Y el ambiente es muy familiar, te sientes cómodo desde el primer día."</p>
+        <div class="review-author">Carlos M. — Google</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Llevo varios años siendo socio y no me cambiaría. Las máquinas son de calidad, las clases de spinning están muy bien y el trato personal es inmejorable."</p>
+        <div class="review-author">Ana R. — Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ════════════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2 class="section-title">¿LISTO PARA<br/>EMPEZAR?</h2>
+        <p>Pasa por el centro o llámanos. Tu primera clase de prueba, sin compromiso.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="tel:923709662" class="btn btn-white">📞 923 70 96 62</a>
+        <a href="https://wa.me/34923709662" target="_blank" class="btn btn-outline-red" style="border-color:rgba(255,255,255,.5);color:white;">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════ -->
+<section id="contacto" class="contact-section">
+  <div class="container">
+    <span class="tag reveal">Contacto y ubicación</span>
+    <h2 class="section-title reveal">ENCUÉNTRANOS</h2>
+    <p class="reveal" style="color:var(--muted);margin-top:8px;font-size:.97rem;">Estamos en el centro de Salamanca. Escríbenos, llámanos o síguenos en redes sociales.</p>
+
+    <div class="contact-grid">
+      <!-- Tarjeta de contacto -->
+      <div class="contact-card reveal">
+        <div class="contact-card-header">
+          <h3>INFORMACIÓN DE CONTACTO</h3>
+          <p>Estamos aquí para ayudarte</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Dirección</div>
+              <a href="https://maps.google.com/?q=Calle+Marquesa+de+Almarza+29+Salamanca" target="_blank" class="contact-item-value">
+                C/ Marquesa de Almarza, 29 — 37001 Salamanca
+              </a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Teléfono</div>
+              <a href="tel:923709662" class="contact-item-value">923 70 96 62</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <a href="mailto:lizafitnessgranvia@hotmail.com" class="contact-item-value">lizafitnessgranvia@hotmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">Horario de apertura</div>
+              <div class="contact-item-value" style="cursor:default;font-size:.9rem;">
+                Lun–Vie: 7:30–22:30 &nbsp;·&nbsp; Sáb: 10:00–20:00
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="social-section">
+          <div class="social-section-title">Síguenos en redes sociales</div>
+          <div class="social-grid">
+            <a href="https://www.instagram.com/lizafitnessgv/" target="_blank" class="social-link-full">
+              <div class="social-icon-badge ig-badge">📸</div>
+              <div class="social-link-info">
+                <div class="sn">Instagram</div>
+                <div class="sh">@lizafitnessgv</div>
+              </div>
+            </a>
+            <a href="https://www.facebook.com/people/Liza-Fitness-Gran-V%C3%ADa/100063545712216/" target="_blank" class="social-link-full">
+              <div class="social-icon-badge fb-badge">👥</div>
+              <div class="social-link-info">
+                <div class="sn">Facebook</div>
+                <div class="sh">Liza Fitness Gran Vía</div>
+              </div>
+            </a>
+            <a href="https://wa.me/34923709662" target="_blank" class="social-link-full">
+              <div class="social-icon-badge wa-badge">💬</div>
+              <div class="social-link-info">
+                <div class="sn">WhatsApp</div>
+                <div class="sh">Escríbenos directamente</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa -->
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d-5.661388!3d40.961168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd3f27c2ca00a563%3A0xf7eb3d7307e0ae50!2sGimnasio%20Liza%20Fitness%20Gran%20V%C3%ADa!5e0!3m2!1ses!2ses!4v1680000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación Liza Fitness Gran Vía"
+        ></iframe>
+        <div class="map-footer">
+          <span>📍 C/ Marquesa de Almarza, 29 · Salamanca</span>
+          <a href="https://www.google.com/maps/place/Gimnasio+Liza+Fitness+Gran+V%C3%ADa" target="_blank">Abrir en Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="footer-logo">LIZA<span>.</span>FITNESS</a>
+        <p>C/ Marquesa de Almarza, 29<br/>37001 Salamanca, España<br/>923 70 96 62</p>
+        <div class="footer-socials" style="margin-top:16px;">
+          <a href="https://www.instagram.com/lizafitnessgv/" target="_blank" class="footer-social-btn" title="Instagram">📸</a>
+          <a href="https://www.facebook.com/people/Liza-Fitness-Gran-V%C3%ADa/100063545712216/" target="_blank" class="footer-social-btn" title="Facebook">👥</a>
+          <a href="https://wa.me/34923709662" target="_blank" class="footer-social-btn" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#clases">Clases</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#contacto">Encuéntranos</a></li>
+          <li><a href="tel:923709662">923 70 96 62</a></li>
+          <li><a href="mailto:lizafitnessgranvia@hotmail.com">lizafitnessgranvia@hotmail.com</a></li>
+          <li><a href="https://wa.me/34923709662" target="_blank">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Liza Fitness Gran Vía · Todos los derechos reservados</span>
+      <a href="#inicio" style="color:rgba(255,255,255,.4);font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;">↑ Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ JS ══════════════════════════════════════════════════════ -->
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Back to top button
+  const backBtn = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    backBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--red)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
